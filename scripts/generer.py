@@ -93,7 +93,7 @@ def banniere(mobile):
                   f'<linearGradient id="base" y2="1" x2="0"><stop stop-color="#3a3a3a"/><stop offset="1" stop-color="{CARTE}"/></linearGradient>')
     s.css.append("@keyframes ecran{0%,22%{opacity:1}27%,95%{opacity:0}100%{opacity:1}}.e{animation:ecran 16s infinite}")
     s.add('<g clip-path="url(#ecran)">')
-    caps = ["glow", "cflb-2027", "moundir", "cflb-vote"]
+    caps = ["booly", "glow", "cflb-2027", "moundir"]
     for i, c in enumerate(caps):
         op = 1 if i == 0 else 0
         s.add(s.capture(c, 0, 0, lw, f"{lh:.1f}", f'class="e" opacity="{op}" style="animation-delay:{i * 4 - 16}s"'))
@@ -255,7 +255,7 @@ def services(mobile):
 
 # ---------- Stack ----------
 STACK = [
-    ("FRONTEND", [("vuedotjs", "Vue.js"), ("react", "React"), ("typescript", "TypeScript"), ("html5", "HTML5"),
+    ("FRONTEND", [("vuedotjs", "Vue.js"), ("react", "React"), ("nuxtdotjs", "Nuxt.js"), ("nextdotjs", "Next.js"), ("typescript", "TypeScript"), ("html5", "HTML5"),
                   ("css3", "CSS3"), ("tailwindcss", "Tailwind"), ("ionic", "Ionic"), ("threedotjs", "Three.js")]),
     ("BACKEND & INFRA", [("nodedotjs", "Node.js"), ("express", "Express"), ("php", "PHP"), ("python", "Python"),
                          ("supabase", "Supabase"), ("postgresql", "PostgreSQL"), ("mysql", "MySQL"), ("docker", "Docker")]),
@@ -265,26 +265,31 @@ STACK = [
 
 
 def stack(mobile):
-    cols, tw, th, gap, m = (4, 102, 92, 12, 18) if mobile else (8, 96, 92, 12.5, 22)
-    w = 480 if mobile else 900
-    rangs = 8 // cols
-    bloc = 36 + rangs * (th + gap)
-    h = m * 2 + len(STACK) * bloc + (len(STACK) - 1) * 12 - int(gap)
-    s = Svg(w, int(h), "Ma stack technique")
+    """Chaque bloc tient sur deux rangées pleines : 5 colonnes pour 10 outils, 4 pour 8."""
+    w, m, gap = (480, 18, 10) if mobile else (900, 22, 12)
+    th = 90 if mobile else 58
+    bloc = 36 + 2 * (th + gap)
+    h = m * 2 + len(STACK) * bloc + (len(STACK) - 1) * 12 - gap
+    s = Svg(w, h, "Ma stack technique")
     s.panneau()
     s.css.append("@keyframes o{0%,14%,100%{opacity:0}5%{opacity:1}}.o{opacity:0;animation:o 8s infinite}")
     y = m
     for r, (nom, outils) in enumerate(STACK):
+        assert len(outils) % 2 == 0, nom
+        cols = len(outils) // 2
+        tw = (w - 2 * m - gap * (cols - 1)) / cols
         s.add(f'<rect x="{m}" y="{y + 7}" width="4" height="15" fill="{ROUGE}"/>', s.texte(nom, m + 13, y + 20, 15, "titre-moyen", espace=.8))
         ln = m + 28 + largeur(nom, 15, "titre-moyen", .8)
         s.add(f'<path d="M{ln:.0f} {y + 15}H{w - m}" stroke="{TEXTE}" stroke-opacity=".1"/>')
         for i, (ic, lib) in enumerate(outils):
             x, ty = m + i % cols * (tw + gap), y + 36 + i // cols * (th + gap)
-            s.add(f'<rect x="{x}" y="{ty}" width="{tw}" height="{th}" rx="10" fill="{CARTE}" stroke="{TEXTE}" stroke-opacity=".08"/>',
-                  s.icone(ic, x + tw / 2 - 17, ty + 15, 34),
-                  f'<g class="o" style="animation-delay:{i * .32 + r * .5:.2f}s"><rect x="{x}" y="{ty}" width="{tw}" height="{th}" rx="10" '
-                  f'fill="none" stroke="{ROUGE}" stroke-width="1.5"/>{s.icone(ic, x + tw / 2 - 17, ty + 15, 34, ROUGE)}</g>',
-                  s.texte(lib, x + tw / 2, ty + 74, 17, "texte-gras", ancre="m", extra='fill-opacity=".85"'))
+            ix, iy, ti = (x + tw / 2 - 16, ty + 15, 32) if mobile else (x + 18, ty + 15, 28)
+            s.add(f'<rect x="{x:.1f}" y="{ty}" width="{tw:.1f}" height="{th}" rx="10" fill="{CARTE}" stroke="{TEXTE}" stroke-opacity=".08"/>',
+                  s.icone(ic, ix, iy, ti),
+                  f'<g class="o" style="animation-delay:{i * .32 + r * .5:.2f}s"><rect x="{x:.1f}" y="{ty}" width="{tw:.1f}" height="{th}" rx="10" '
+                  f'fill="none" stroke="{ROUGE}" stroke-width="1.5"/>{s.icone(ic, ix, iy, ti, ROUGE)}</g>',
+                  s.texte(lib, x + tw / 2, ty + 73, 16.5, "texte-gras", ancre="m", extra='fill-opacity=".85"') if mobile
+                  else s.texte(lib, x + 60, ty + 36, 20, "texte-gras", extra='fill-opacity=".88"'))
         y += bloc + 12
     s.lisere()
     s.sauver("stack-mobile" if mobile else "stack")
@@ -292,12 +297,12 @@ def stack(mobile):
 
 # ---------- Projets ----------
 PROJETS = [
+    ("booly", "booly", "BOOLY", "SaaS pour centres de formation : inscriptions, paiements, reçus et cours en ligne.", ["Vue 3", "TypeScript", "Supabase"]),
     ("moundir", "moundir", "MOUNDIR ACADEMY", "Gestion complète d'un club de tennis et padel : quatre rôles, réservations, paiements, wallets.", ["Vue 3", "Supabase", "PostgreSQL"]),
     ("cflb-2027", "cflb-2027", "CFLB 2027", "Site de candidature avec hero 3D, robot interactif et espace d'administration.", ["React", "TypeScript", "Three.js"]),
     ("glow-empire", "glow", "GLOW EMPIRE", "Personal branding immersif : diamant 3D, storytelling au scroll, vente de livres.", ["Vue.js", "Tailwind", "Supabase"]),
     ("abide", "abide", "ABIDE", "App mobile de croissance spirituelle : guide IA, Bible hors ligne, prière.", ["Ionic", "Supabase", "OpenAI"]),
     ("cflb-vote", "cflb-vote", "CFLB VOTE", "Vote payant et billetterie pour la Conférence des Femmes Leaders du Bénin.", ["Vue.js", "Supabase", "Kkiapay"]),
-    ("cutora", None, "CUTORA STUDIO", "Skill qui monte les vidéos dans le style de chacun, et progresse à chaque retour.", ["Python", "ffmpeg", "HyperFrames"]),
 ]
 
 
@@ -315,10 +320,7 @@ def projet(i, nom, cap, t, d, tags):
     for k, c in enumerate((ROUGE, TEXTE, TEXTE)):
         s.add(f'<circle cx="{m + 16 + k * 14}" cy="{m + 13}" r="4" fill="{c}" fill-opacity="{1 if k == 0 else .22}"/>')
     s.add(f'<rect x="{m + 66}" y="{m + 6}" width="{iw - 80}" height="14" rx="7" fill="{FOND}" fill-opacity=".6"/>', '<g clip-path="url(#v)">')
-    if cap:
-        s.add(f'<g class="z">{s.capture(cap, m, m + 26, iw, 232)}</g>')
-    else:
-        s.add(timeline(s, m, m + 26, iw, ih))
+    s.add(f'<g class="z">{s.capture(cap, m, m + 26, iw, 232)}</g>')
     s.add(f'<rect class="r" x="0" y="{m}" width="120" height="{ih + 40}" fill="url(#r)"/></g>',
           f'<path d="M{m} {m + 26 + ih}h{iw}" stroke="{ROUGE}" stroke-width="2"/>')
     y = m + 26 + ih + 36
@@ -337,26 +339,6 @@ def projet(i, nom, cap, t, d, tags):
         x += l + 28
     s.lisere()
     s.sauver(f"projet-{nom}")
-
-
-def timeline(s, x, y, w, h):
-    """Illustration d'un banc de montage pour Cutora Studio (pas de capture d'écran)."""
-    s.css.append("@keyframes tl{from{transform:none}to{transform:translateX(300px)}}.tl{animation:tl 8s linear infinite}"
-                 "@keyframes on{50%{transform:scaleY(.45)}}.on{transform-box:fill-box;transform-origin:center;animation:on 1.6s ease-in-out infinite}")
-    o = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{FOND}"/>',
-         f'<ellipse cx="{x + w / 2}" cy="{y + 50}" rx="190" ry="90" fill="url(#halo)"/>',
-         f'<rect x="{x + 126}" y="{y + 14}" width="160" height="90" rx="6" fill="{CARTE}" stroke="{TEXTE}" stroke-opacity=".2"/>',
-         f'<path d="M{x + 194} {y + 42}l28 17l-28 17z" fill="{ROUGE}"/>']
-    pistes = [[(0, 70), (76, 110), (192, 60), (258, 86)], [(30, 90), (150, 70), (230, 100)]]
-    for r, p in enumerate(pistes):
-        for k, (px, pw) in enumerate(p):
-            on = (k + r) % 2 == 0
-            o.append(f'<rect x="{x + 34 + px}" y="{y + 120 + r * 26}" width="{pw}" height="20" rx="4" fill="{ROUGE if on else TEXTE}" fill-opacity="{.75 if on else .2}"/>')
-    for k in range(58):
-        a = 5 + (k * 37 % 17)
-        o.append(f'<rect class="on" style="animation-delay:-{k * .13 % 1.6:.2f}s" x="{x + 34 + k * 6}" y="{y + 188 - a / 2}" width="3" height="{a}" fill="{TEXTE}" fill-opacity=".55"/>')
-    o.append(f'<g class="tl"><path d="M{x + 50} {y + 116}v88" stroke="{TEXTE}" stroke-width="2"/><path d="M{x + 44} {y + 110}h12v6l-6 6l-6 -6z" fill="{TEXTE}"/></g>')
-    return "".join(o)
 
 
 # ---------- Boutons et pied ----------
