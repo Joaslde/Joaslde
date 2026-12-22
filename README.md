@@ -1,81 +1,118 @@
-<h1 align="center">Salut, moi c'est Joas 👋</h1>
-<h3 align="center">Développeur Full-Stack freelance basé à Cotonou 🇧🇯 : je construis des produits qui marchent, pas des démos</h3>
-
 <p align="center">
-  Licence 3 en Systèmes Informatiques et Logiciels (ESM Bénin) · Ancien stagiaire <b>ASIN Bénin</b>
+  <a href="https://joas-lde.vercel.app">
+    <picture>
+      <source media="(max-width: 600px)" srcset="assets/banniere-mobile.svg">
+      <img src="assets/banniere.svg" width="100%" alt="Joas LAADE, développeur Full-Stack freelance à Cotonou. Je construis des produits qui marchent, pas des démos.">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://wa.me/2290159841185"><img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white"></a>
-  <a href="mailto:ldejoas@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"></a>
-  <a href="https://joas-eight.vercel.app"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white"></a>
+  <a href="https://wa.me/2290159841185"><img src="assets/bouton-whatsapp.svg" height="42" alt="WhatsApp"></a>
+  <a href="https://joas-lde.vercel.app"><img src="assets/bouton-portfolio.svg" height="42" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/joas-laade/"><img src="assets/bouton-linkedin.svg" height="42" alt="LinkedIn"></a>
+  <a href="mailto:ldejoas@gmail.com"><img src="assets/bouton-email.svg" height="42" alt="Email"></a>
 </p>
 
----
-
-### 🎯 Ce que je fais
-
-Je conçois des **produits complets, de l'idée au déploiement** : applications web métier, apps mobiles, automatisations, funnels de vente et design UI/UX. Si tu as un projet en tête, je peux le prendre de bout en bout.
-
-- 🚀 **Full-Stack** : applications web complexes, multi-rôles, sécurisées
-- 🤖 **Automatisation IA** : workflows n8n pour faire tourner ton business en pilote automatique
-- 💰 **Tunnels de vente** : je transforme du trafic en clients, pas juste des visiteurs
-- 📱 **Apps mobiles** : du concept au store
-- 🎨 **UI/UX** : parce qu'un bon produit moche, ça ne se vend pas
-
----
-
-### 🛠️ Ma stack
-
-**Frontend**
-![Vue.js](https://img.shields.io/badge/Vue.js-35495E?style=flat-square&logo=vuedotjs&logoColor=4FC08D)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![Ionic](https://img.shields.io/badge/Ionic-3880FF?style=flat-square&logo=ionic&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-
-**Backend & Infra**
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-
-**Outils & CI/CD**
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![GitLab CI](https://img.shields.io/badge/GitLab_CI-FC6D26?style=flat-square&logo=gitlab&logoColor=white)
-
-**Automatisation & IA**
-![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
-
-> 💡 **En ce moment** : je me forme à **PHP / Laravel** et aux pratiques de maintenance applicative (reprise de code existant, correction d'anomalies, tests et documentation technique). Côté infra je suis à fond sur **Supabase** : DB, Auth, Edge Functions, RLS, le tout centralisé dans une seule infra. Un game changer pour livrer vite et solide.
-
----
-
-### 🔥 Projets phares
-
-| Projet | Description | Repo |
-|---|---|---|
-| 🏟️ **Complexe Sportif** | App web de gestion complète (tennis + padel) : multi-rôles, réservations, paiements, wallets | [Voir le repo →](https://github.com/Joaslde/Complexe-Sportif) |
-| ✨ **Glow Empire** | Expérience numérique premium immersive : personal branding, diamant 3D, storytelling par le scroll | [Voir le repo →](https://github.com/Joaslde/glow-empire-agency) |
-| 📖 **Abide** | App mobile SaaS de croissance spirituelle chrétienne : IA pastorale, Bible offline, audio | [Voir le repo →](https://github.com/Joaslde/Abide) |
-| 🗳️ **CFLB Vote Site** | Plateforme de vote en ligne (Vue.js) | [Voir le repo →](https://github.com/Joaslde/CFLB-vote-site) |
-
----
-
-### 📈 Freelance & disponibilités
-
-Depuis 2025, j'accompagne des clients et des agences sur des projets web de bout en bout :
-applications métier, automatisations, tunnels de vente. Je reste ouvert
-aux opportunités en CDD ou CDI qui me permettent de m'investir durablement
-dans une équipe et sur des projets à fort impact.
-
+<br>
 
 <p align="center">
-  <a href="https://wa.me/2290159841185"><img src="https://img.shields.io/badge/Discutons_de_ton_projet-25D366?style=for-the-badge&logo=whatsapp&logoColor=white"></a>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/titre-apropos-clair.svg">
+    <img src="assets/titre-apropos-sombre.svg" width="480" alt="À propos de moi">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/apropos-mobile.svg">
+    <img src="assets/apropos.svg" width="100%" alt="Développeur Full-Stack freelance basé à Cotonou, Bénin. Licence 3 en Systèmes Informatiques et Logiciels à l'ESM Bénin, ancien stagiaire ASIN Bénin, freelance depuis 2025. Je me forme à PHP et Laravel, et côté infra je suis à fond sur Supabase. Ouvert aux missions, CDD et CDI.">
+  </picture>
+</p>
+
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/titre-services-clair.svg">
+    <img src="assets/titre-services-sombre.svg" width="480" alt="Mes services">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/services-mobile.svg">
+    <img src="assets/services.svg" width="100%" alt="Applications web Full-Stack, automatisation IA avec n8n, tunnels de vente, apps mobiles, design UI/UX : de l'idée au déploiement.">
+  </picture>
+</p>
+
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/titre-projets-clair.svg">
+    <img src="assets/titre-projets-sombre.svg" width="480" alt="Projets phares">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Joaslde/Complexe-Sportif"><img src="assets/projet-moundir.svg" width="410" alt="Moundir Academy : gestion complète d'un club de tennis et padel, avec quatre rôles, réservations, paiements et wallets. Vue 3, Supabase, PostgreSQL."></a>
+  <a href="https://github.com/Joaslde/cflb-2027"><img src="assets/projet-cflb-2027.svg" width="410" alt="CFLB 2027 : site de candidature avec hero 3D, robot interactif et espace d'administration. React, TypeScript, Three.js."></a>
+  <a href="https://github.com/Joaslde/glow-empire-agency"><img src="assets/projet-glow-empire.svg" width="410" alt="Glow Empire : personal branding immersif, diamant 3D, storytelling au scroll et vente de livres. Vue.js, Tailwind, Supabase."></a>
+  <a href="https://github.com/Joaslde/Abide"><img src="assets/projet-abide.svg" width="410" alt="Abide : app mobile de croissance spirituelle, avec guide IA, Bible hors ligne et prière. Ionic, Supabase, OpenAI."></a>
+  <a href="https://github.com/Joaslde/CFLB-vote-site"><img src="assets/projet-cflb-vote.svg" width="410" alt="CFLB Vote : vote payant et billetterie pour la Conférence des Femmes Leaders du Bénin. Vue.js, Supabase, Kkiapay."></a>
+  <a href="https://github.com/Joaslde/cutora-studio"><img src="assets/projet-cutora.svg" width="410" alt="Cutora Studio : skill qui monte les vidéos dans le style de chacun et progresse à chaque retour. Python, ffmpeg, HyperFrames."></a>
+</p>
+
+<p align="center">
+  <b>Voir en ligne :</b>
+  <a href="https://moundiracademy.com">Moundir Academy</a> ·
+  <a href="https://2027.cflb.fr">CFLB 2027</a> ·
+  <a href="https://glow-empire-agency.com">Glow Empire</a> ·
+  <a href="https://abide-pi.vercel.app">Abide</a> ·
+  <a href="https://www.cflb.fr">CFLB Vote</a> ·
+  <a href="https://joas-lde.vercel.app/travail">tous mes projets</a>
+</p>
+
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/titre-stack-clair.svg">
+    <img src="assets/titre-stack-sombre.svg" width="480" alt="Ma stack">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/stack-mobile.svg">
+    <img src="assets/stack.svg" width="100%" alt="Frontend : Vue.js, React, TypeScript, HTML5, CSS3, Tailwind, Ionic, Three.js. Backend et infra : Node.js, Express, PHP, Python, Supabase, PostgreSQL, MySQL, Docker. Outils et IA : Git, GitHub Actions, GitLab CI, Vercel, Figma, n8n, OpenAI, WhatsApp.">
+  </picture>
+</p>
+
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/titre-stats-clair.svg">
+    <img src="assets/titre-stats-sombre.svg" width="480" alt="Mon activité">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/stats-mobile.svg">
+    <img src="assets/stats.svg" width="100%" alt="Mon activité GitHub sur les 12 derniers mois : contributions, calendrier et langages utilisés.">
+  </picture>
+</p>
+
+<br>
+
+<p align="center">
+  <a href="https://wa.me/2290159841185">
+    <picture>
+      <source media="(max-width: 600px)" srcset="assets/contact-mobile.svg">
+      <img src="assets/contact.svg" width="100%" alt="Un projet en tête ? Travaillons ensemble : discutons sur WhatsApp.">
+    </picture>
+  </a>
 </p>
