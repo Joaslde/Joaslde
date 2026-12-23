@@ -87,6 +87,10 @@ class Svg:
         return (f'<image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice" '
                 f'href="data:image/jpeg;base64,{b}" {extra}/>')
 
+    def film(self, nom, format, x, y, w, h, extra=""):
+        b = base64.b64encode((ICI / "captures" / f"{nom}.{format}").read_bytes()).decode()
+        return f'<image x="{x}" y="{y}" width="{w}" height="{h:.1f}" href="data:image/{format};base64,{b}" {extra}/>'
+
     def panneau(self, r=16, grille=True):
         """Fond commun : noir, grille fine, halo rouge, liseré."""
         w, h = self.w, self.h

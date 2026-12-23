@@ -24,7 +24,6 @@ def banniere(mobile):
         "91%{transform:translate(-4px,0);opacity:1;clip-path:inset(34% 0 40% 0)}93%{opacity:0}}"
         ".ga{opacity:0;animation:ga 5s steps(1) infinite}.gb{animation-delay:.12s}"
         "@keyframes defile{to{transform:translateX(var(--d))}}.defile{animation:defile 38s linear infinite}"
-        "@keyframes flotte{50%{transform:translateY(-7px)}}.flotte{animation:flotte 6s ease-in-out infinite}"
         "@keyframes monte{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-150px);opacity:0}}"
         ".p{animation:monte 7s linear infinite;opacity:0}")
     s.add('<g clip-path="url(#cadre)">')
@@ -80,26 +79,13 @@ def banniere(mobile):
         s.add(s.texte("Je construis des produits qui marchent,", x, ym + 48, 20, extra=GRIS),
               s.texte("pas des démos.", x, ym + 72, 20, "texte-gras"))
 
-    # ordinateur en perspective, captures en fondu
-    lx, ly, lw = (62, 372, 350) if mobile else (478, 100, 356)
-    lh = lw * 9 / 16
-    s.add('<g class="flotte">',
-          f'<g transform="matrix(1 {-.05 if mobile else -.085} {.02 if mobile else .035} 1 {lx} {ly})">',
-          f'<rect x="-9" y="-9" width="{lw + 18}" height="{lh + 20:.0f}" rx="11" fill="{CARTE}" stroke="{TEXTE}" stroke-opacity=".25"/>',
-          f'<circle cx="{lw / 2}" cy="-4.5" r="1.6" fill="{ROUGE}"/>')
-    s.defs.append(f'<clipPath id="ecran"><rect width="{lw}" height="{lh:.1f}" rx="3"/></clipPath>'
-                  f'<linearGradient id="reflet" x2="1" y2="1"><stop stop-color="{TEXTE}" stop-opacity=".2"/>'
-                  f'<stop offset=".42" stop-color="{TEXTE}" stop-opacity="0"/></linearGradient>'
-                  f'<linearGradient id="base" y2="1" x2="0"><stop stop-color="#3a3a3a"/><stop offset="1" stop-color="{CARTE}"/></linearGradient>')
-    s.css.append("@keyframes ecran{0%,22%{opacity:1}27%,95%{opacity:0}100%{opacity:1}}.e{animation:ecran 16s infinite}")
-    s.add('<g clip-path="url(#ecran)">')
-    caps = ["booly", "glow", "cflb-2027", "moundir"]
-    for i, c in enumerate(caps):
-        op = 1 if i == 0 else 0
-        s.add(s.capture(c, 0, 0, lw, f"{lh:.1f}", f'class="e" opacity="{op}" style="animation-delay:{i * 4 - 16}s"'))
-    s.add(f'<rect width="{lw}" height="{lh:.1f}" fill="url(#reflet)"/></g>',
-          f'<path d="M-34 {lh + 11:.0f}H{lw + 34}L{lw + 22} {lh + 25:.0f}Q{lw + 18} {lh + 28:.0f} {lw + 8} {lh + 28:.0f}H-8Q-18 {lh + 28:.0f} -22 {lh + 25:.0f}Z" fill="url(#base)" stroke="{TEXTE}" stroke-opacity=".18"/>',
-          f'<path d="M{lw / 2 - 34} {lh + 11:.0f}h68l-6 6h-56z" fill="{FOND}"/></g></g>')
+    # ordinateur 3D filmé (scripts/ordinateur) : animation AVIF transparente, image fixe en secours.
+    # color-mix() est arrivé dans les navigateurs en même temps que l'AVIF animé : il sert de test.
+    ox, oy, ol = (18, 254, 446) if mobile else (388, -14, 520)
+    s.css.append(".anime{display:none}@supports(color:color-mix(in srgb,red,red)){@media(prefers-reduced-motion:no-preference){"
+                 ".anime{display:inline}.fixe{display:none}}}")
+    s.add(s.film("ordinateur-fixe", "webp", ox, oy, ol, ol * 19 / 24, 'class="fixe"'),
+          s.film("ordinateur-mobile" if mobile else "ordinateur", "avif", ox, oy, ol, ol * 19 / 24, 'class="anime"'))
 
     s.add(f'<rect class="scan" width="{w}" height="50" fill="{ROUGE}" fill-opacity=".035"/>')
     # bandeau défilant
@@ -301,7 +287,7 @@ PROJETS = [
     ("moundir", "moundir", "MOUNDIR ACADEMY", "Gestion complète d'un club de tennis et padel : quatre rôles, réservations, paiements, wallets.", ["Vue 3", "Supabase", "PostgreSQL"]),
     ("cflb-2027", "cflb-2027", "CFLB 2027", "Site de candidature avec hero 3D, robot interactif et espace d'administration.", ["React", "TypeScript", "Three.js"]),
     ("glow-empire", "glow", "GLOW EMPIRE", "Personal branding immersif : diamant 3D, storytelling au scroll, vente de livres.", ["Vue.js", "Tailwind", "Supabase"]),
-    ("abide", "abide", "ABIDE", "App mobile de croissance spirituelle : guide IA, Bible hors ligne, prière.", ["Ionic", "Supabase", "OpenAI"]),
+    ("abide", "abide", "ABIDE", "App de Bible et de prière sur Google Play : Bible hors ligne, audio, guide IA. Et son site web.", ["Vue 3", "Ionic", "Supabase"]),
     ("cflb-vote", "cflb-vote", "CFLB VOTE", "Vote payant et billetterie pour la Conférence des Femmes Leaders du Bénin.", ["Vue.js", "Supabase", "Kkiapay"]),
 ]
 

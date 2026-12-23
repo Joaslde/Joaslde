@@ -60,7 +60,7 @@
   <a href="https://github.com/Joaslde/Complexe-Sportif"><img src="assets/projet-moundir.svg" width="410" alt="Moundir Academy : gestion complète d'un club de tennis et padel, avec quatre rôles, réservations, paiements et wallets. Vue 3, Supabase, PostgreSQL."></a>
   <a href="https://github.com/Joaslde/cflb-2027"><img src="assets/projet-cflb-2027.svg" width="410" alt="CFLB 2027 : site de candidature avec hero 3D, robot interactif et espace d'administration. React, TypeScript, Three.js."></a>
   <a href="https://github.com/Joaslde/glow-empire-agency"><img src="assets/projet-glow-empire.svg" width="410" alt="Glow Empire : personal branding immersif, diamant 3D, storytelling au scroll et vente de livres. Vue.js, Tailwind, Supabase."></a>
-  <a href="https://github.com/Joaslde/Abide"><img src="assets/projet-abide.svg" width="410" alt="Abide : app mobile de croissance spirituelle, avec guide IA, Bible hors ligne et prière. Ionic, Supabase, OpenAI."></a>
+  <a href="https://github.com/Joaslde/Abide"><img src="assets/projet-abide.svg" width="410" alt="Abide : application de Bible et de prière sur Google Play, avec Bible hors ligne, audio, guide IA et son site web. Vue 3, Ionic, Supabase."></a>
   <a href="https://github.com/Joaslde/CFLB-vote-site"><img src="assets/projet-cflb-vote.svg" width="410" alt="CFLB Vote : vote payant et billetterie pour la Conférence des Femmes Leaders du Bénin. Vue.js, Supabase, Kkiapay."></a>
 </p>
 
@@ -70,7 +70,7 @@
   <a href="https://moundiracademy.com">Moundir Academy</a> ·
   <a href="https://2027.cflb.fr">CFLB 2027</a> ·
   <a href="https://glow-empire-agency.com">Glow Empire</a> ·
-  <a href="https://abide-pi.vercel.app">Abide</a> ·
+  <a href="https://www.toabide.online">Abide</a> ·
   <a href="https://www.cflb.fr">CFLB Vote</a> ·
   <a href="https://joas-lde.vercel.app/travail">tous mes projets</a>
 </p>
